@@ -79,6 +79,13 @@ import Testing
         #expect(result == CGRect(x: 0, y: 10, width: 10, height: 150))
     }
 
+    @Test func dragFromStartKeepsOppositeEdgeAcrossEvents() {
+        let start = CGRect(x: 100, y: 0, width: 100, height: 50)
+        #expect(BoxEditing.drag(start, handle: .right, to: CGPoint(x: 90, y: 0)) == CGRect(x: 90, y: 0, width: 10, height: 50))
+        #expect(BoxEditing.drag(start, handle: .right, to: CGPoint(x: 80, y: 0)) == CGRect(x: 80, y: 0, width: 20, height: 50))
+        #expect(BoxEditing.drag(start, handle: .right, to: CGPoint(x: 150, y: 0)) == CGRect(x: 100, y: 0, width: 50, height: 50))
+    }
+
     @Test func labels() {
         #expect(BoxEditing.sizeLabel(box, scale: 1, pixelsFirst: false) == "80 × 150 pt")
         #expect(BoxEditing.sizeLabel(box, scale: 2, pixelsFirst: false) == "80 × 150 pt  (160 × 300 px)")

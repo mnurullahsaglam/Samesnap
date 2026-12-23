@@ -2,6 +2,11 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.5.1 — 2026-12-23
+
+- Fix: dragging a handle past the opposite edge no longer loses that edge; drags
+  now always start from the box at mouse-down.
+
 ## 0.5.0 — 2026-12-23
 
 - App icon.

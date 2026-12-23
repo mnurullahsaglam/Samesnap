@@ -81,7 +81,7 @@ final class OverlayView: NSView {
     private let origin: CGPoint
 
     private enum Drag {
-        case handle(BoxEditing.Handle)
+        case handle(BoxEditing.Handle, start: CGRect)
         case move(grab: CGPoint, start: CGRect)
         case draw(anchor: CGPoint, previous: CGRect)
     }
@@ -214,7 +214,7 @@ final class OverlayView: NSView {
         if let handle = BoxEditing.Handle.allCases.first(where: {
             handleRect($0, in: globalBox).insetBy(dx: -5, dy: -5).contains(p)
         }) {
-            drag = .handle(handle)
+            drag = .handle(handle, start: box)
         } else if box.contains(p) {
             drag = .move(grab: p, start: box)
         } else {
@@ -225,8 +225,9 @@ final class OverlayView: NSView {
     override func mouseDragged(with event: NSEvent) {
         let p = globalPoint(event)
         switch drag {
-        case .handle(let handle):
-            session.box = BoxEditing.drag(session.box.standardized, handle: handle, to: p)
+        case .handle(let handle, let start):
+            // Always from the box at mouse-down, so the opposite edge stays anchored.
+            session.box = BoxEditing.drag(start, handle: handle, to: p)
         case .move(let grab, let start):
             session.box = BoxEditing.move(start, dx: (p.x - grab.x).rounded(), dy: (p.y - grab.y).rounded())
         case .draw(let anchor, _):
