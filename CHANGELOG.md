@@ -2,6 +2,13 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.5.0 — 2026-12-23
+
+- App icon.
+- Welcome window on first launch: hotkeys and Screen Recording status with an Allow
+  button. Reopen from the menu.
+- Spec updated to match the app.
+
 ## 0.4.0 — 2026-12-23
 
 - Tab in the overlay: type an exact size (`300x200`, `300 200` or just a width), Return applies.

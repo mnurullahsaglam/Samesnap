@@ -10,6 +10,7 @@ struct SamesnapApp: App {
             Button("Capture   \(prefs.captureHotkey.display)") { appDelegate.coordinator.capture() }
             Button("Repeat Last Box   \(prefs.repeatHotkey.display)") { appDelegate.coordinator.repeatCapture() }
             Divider()
+            Button("Welcome…") { appDelegate.showWelcome() }
             SettingsLink { Text("Settings…") }
                 .keyboardShortcut(",")
             Button("Quit Samesnap") { NSApp.terminate(nil) }
@@ -25,6 +26,7 @@ struct SamesnapApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let coordinator = CaptureCoordinator()
     private let hotkeys = HotkeyManager()
+    private let welcome = WelcomeWindow()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if DEBUG
@@ -32,7 +34,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         registerHotkeys()
         Preferences.shared.onHotkeysChanged = { [weak self] in self?.registerHotkeys() }
+        if WelcomeWindow.needed { welcome.show() }
     }
+
+    func showWelcome() { welcome.show() }
 
     private func registerHotkeys() {
         let prefs = Preferences.shared

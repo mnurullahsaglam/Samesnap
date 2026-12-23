@@ -52,7 +52,7 @@ unregisters it. The app does not edit system shortcut preferences itself.
 - Keys: arrows move 1 pt, Shift+arrows 10 pt, Option+arrows resize from the
   bottom-right corner (Shift for 10 pt).
 - W: reset box to the window frame.
-- Tab: type exact width / height.
+- Tab: type exact size (`300x200`, `300 200`, or a width only); Return applies, Esc stops typing.
 - Window outline drawn faintly so you can see where the window ends.
 - Crosshair/magnifier near the cursor while dragging an edge (later).
 
@@ -73,10 +73,17 @@ like the Capture hotkey.
 - Hotkeys (Capture, Repeat), Cmd+Shift+4 takeover.
 - After capture: clipboard (always), also save to folder (off by default).
 - Size label: points or pixels first.
-- Include window shadow: off.
 - Show preview after capture: on.
 - Launch at login.
 - Forget remembered boxes.
+
+Window shadows are never included: the box crops the frozen screen, so a full-window
+capture is exactly the window's bounds.
+
+## First launch
+
+A welcome window lists the hotkeys and shows Screen Recording status with an Allow
+button. Reopen it from the menu (Welcome…).
 
 ## Tech
 
@@ -100,6 +107,9 @@ like the Capture hotkey.
 - Window moves between hotkey and capture: not possible, the screen is frozen.
 
 ## Later
+
+- Developer ID signing and notarization (needs a Developer ID certificate).
+- Drag the preview thumbnail into other apps.
 
 - Snap box edges to UI elements.
 - Annotate before copying.
