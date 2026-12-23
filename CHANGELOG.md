@@ -2,6 +2,18 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.2.0 — 2026-12-23
+
+- Capture works: Ctrl+Shift+4 freezes every display and shows the box, starting at
+  the front window or the remembered box for that app and window size.
+- Drag handles, move, draw a new box; arrows move, Option resizes, Shift ×10, W resets
+  to the window. Size label in points and pixels. Key hints on screen.
+- Return / Space / double-click copies PNG + TIFF to the clipboard; Esc cancels.
+- Ctrl+Shift+R copies the remembered box at once.
+- Box may extend beyond the window and across displays (stitched).
+- Screen Recording permission prompt; shutter sound; previous app re-activated.
+- Debug-only `--selftest` runs the real capture path headless.
+
 ## 0.1.0 — 2026-12-23
 
 - Spec, XcodeGen project, sandboxed menu bar app shell.

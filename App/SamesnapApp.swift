@@ -29,6 +29,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let hotkeys = HotkeyManager()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+        if SelfTest.requested { SelfTest.run(); return }
+        #endif
         hotkeys.register(.capture, keyCode: HotkeyManager.KeyCode.four, modifiers: [.control, .shift]) { [coordinator] in
             coordinator.capture()
         }
