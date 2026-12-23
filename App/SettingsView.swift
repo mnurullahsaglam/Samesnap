@@ -33,6 +33,20 @@ struct SettingsView: View {
                 }
                 Toggle("Play sound", isOn: $prefs.playSound)
                 Toggle("Show preview after capture", isOn: $prefs.showPreview)
+                Toggle("Also save to folder", isOn: Binding(
+                    get: { prefs.saveToFolder },
+                    set: { on in
+                        if on && prefs.folderBookmark == nil { prefs.chooseFolder() } else { prefs.saveToFolder = on }
+                    }
+                ))
+                if prefs.saveToFolder {
+                    LabeledContent("Folder") {
+                        HStack {
+                            Text(prefs.folderName ?? "None").foregroundStyle(.secondary)
+                            Button("Change…") { prefs.chooseFolder() }
+                        }
+                    }
+                }
             }
             Section("General") {
                 Toggle("Launch at login", isOn: $launchAtLogin)

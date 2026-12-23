@@ -72,6 +72,17 @@ enum SelfTest {
                     log.append("overlay render: \(rep.pixelsWide)x\(rep.pixelsHigh)")
                 }
             }
+            // 5b. Save to folder through a security-scoped bookmark.
+            let prefs = Preferences.shared
+            let (oldOn, oldMark) = (prefs.saveToFolder, prefs.folderBookmark)
+            let folder = out.appendingPathComponent("saved", isDirectory: true)
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            prefs.folderBookmark = try? folder.bookmarkData(options: .withSecurityScope)
+            if let (image, scale) = ScreenGrabber.crop(box, from: displays) { FileSaver.save(image, scale: scale) }
+            let saved = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+            log.append(saved.count == 1 ? "save to folder: PASS \(saved[0])" : "save to folder: FAIL \(saved)")
+            (prefs.saveToFolder, prefs.folderBookmark) = (oldOn, oldMark)
+
             // 6. Settings window rendering.
             let host = NSHostingView(rootView: SettingsView(coordinator: CaptureCoordinator()))
             host.frame = CGRect(origin: .zero, size: host.fittingSize)

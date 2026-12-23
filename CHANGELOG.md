@@ -2,6 +2,13 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.4.0 — 2026-12-23
+
+- Tab in the overlay: type an exact size (`300x200`, `300 200` or just a width), Return applies.
+- Also save to folder: optional PNG per capture in a folder you choose (kept through a
+  security-scoped bookmark), named `Samesnap <date> at <time>.png`.
+- Capture now finds the right window when Samesnap's own Settings window is in front.
+
 ## 0.3.0 — 2026-12-23
 
 - Settings window: record your own Capture and Repeat hotkeys; optional ⌘⇧4 for

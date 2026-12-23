@@ -36,7 +36,9 @@ enum ScreenGrabber {
     @MainActor
     static func frontWindow() -> TargetWindow {
         let ownPID = ProcessInfo.processInfo.processIdentifier
-        let front = NSWorkspace.shared.frontmostApplication
+        // When Samesnap itself is in front (Settings open), take the topmost other window.
+        let frontmost = NSWorkspace.shared.frontmostApplication
+        let front = frontmost?.processIdentifier == ownPID ? nil : frontmost
         let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
 
         for info in list {

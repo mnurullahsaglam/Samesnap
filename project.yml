@@ -10,7 +10,7 @@ settings:
     DEVELOPMENT_TEAM: LH54JM4MZQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.3.0"
+    MARKETING_VERSION: "0.4.0"
     CURRENT_PROJECT_VERSION: "1"
 packages:
   SamesnapCore:
@@ -28,6 +28,7 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-write: true
+        com.apple.security.files.bookmarks.app-scope: true
     info:
       path: App/Info.plist
       properties:

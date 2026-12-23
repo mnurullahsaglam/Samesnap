@@ -86,6 +86,7 @@ final class CaptureCoordinator {
         else { NSSound.beep(); return }
         Clipboard.copy(image, scale: scale)
         if Preferences.shared.playSound { ShutterSound.play() }
+        if Preferences.shared.saveToFolder { FileSaver.save(image, scale: scale) }
         if Preferences.shared.showPreview { preview.show(image, scale: scale, near: box) }
         record(box: box, bundleID: target.bundleID, window: target.frame)
     }

@@ -64,6 +64,9 @@ final class Preferences {
     var pixelsFirst: Bool { didSet { defaults.set(pixelsFirst, forKey: "pixelsFirst") } }
     var playSound: Bool { didSet { defaults.set(playSound, forKey: "playSound") } }
     var showPreview: Bool { didSet { defaults.set(showPreview, forKey: "showPreview") } }
+    var saveToFolder: Bool { didSet { defaults.set(saveToFolder, forKey: "saveToFolder") } }
+    /// Security-scoped bookmark of the chosen folder.
+    var folderBookmark: Data? { didSet { defaults.set(folderBookmark, forKey: "folderBookmark") } }
 
     private init() {
         func load(_ key: String) -> Hotkey? {
@@ -74,6 +77,8 @@ final class Preferences {
         pixelsFirst = defaults.bool(forKey: "pixelsFirst")
         playSound = defaults.object(forKey: "playSound") as? Bool ?? true
         showPreview = defaults.object(forKey: "showPreview") as? Bool ?? true
+        saveToFolder = defaults.bool(forKey: "saveToFolder")
+        folderBookmark = defaults.data(forKey: "folderBookmark")
     }
 
     private func store(_ hotkey: Hotkey, _ key: String) {
@@ -81,4 +86,34 @@ final class Preferences {
     }
 
     var usesSystemShortcut: Bool { captureHotkey == .systemArea }
+}
+
+extension Preferences {
+    /// The chosen folder, resolved from its bookmark. Caller must stop accessing it.
+    func resolvedFolder() -> URL? {
+        guard let folderBookmark else { return nil }
+        var stale = false
+        guard let url = try? URL(resolvingBookmarkData: folderBookmark, options: .withSecurityScope, bookmarkDataIsStale: &stale)
+        else { return nil }
+        if stale { self.folderBookmark = try? url.bookmarkData(options: .withSecurityScope) }
+        return url
+    }
+
+    func chooseFolder() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.canCreateDirectories = true
+        panel.prompt = "Choose"
+        panel.message = "Samesnap saves a PNG here after each capture."
+        NSApp.activate(ignoringOtherApps: true)
+        if panel.runModal() == .OK, let url = panel.url {
+            folderBookmark = try? url.bookmarkData(options: .withSecurityScope)
+            saveToFolder = folderBookmark != nil
+        }
+    }
+
+    var folderName: String? {
+        resolvedFolder()?.lastPathComponent
+    }
 }

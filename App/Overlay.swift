@@ -10,6 +10,8 @@ final class OverlaySession {
     let pixelsFirst: Bool
     var onFinish: ((CGRect) -> Void)?
     var onCancel: (() -> Void)?
+    /// Non-nil while the user types an exact size after pressing Tab.
+    var typedSize: String? { didSet { views.forEach { $0.needsDisplay = true } } }
     fileprivate var views: [OverlayView] = []
     private var panels: [OverlayPanel] = []
 
@@ -151,7 +153,8 @@ final class OverlayView: NSView {
 
     @discardableResult
     private func drawLabel(for box: CGRect) -> CGRect {
-        let text = BoxEditing.sizeLabel(session.box.standardized, scale: session.labelScale, pixelsFirst: session.pixelsFirst)
+        let text = session.typedSize.map { "Size: \($0)▏  (W x H pt, Return)" }
+            ?? BoxEditing.sizeLabel(session.box.standardized, scale: session.labelScale, pixelsFirst: session.pixelsFirst)
         let attrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium),
             .foregroundColor: NSColor.white,
@@ -171,7 +174,7 @@ final class OverlayView: NSView {
 
     /// Key hints at the bottom of the screen, or at the top when the label is down there.
     private func drawHint(avoiding label: CGRect) {
-        let text = "Return copy   Esc cancel   W window   ←↑↓→ move   ⌥ resize   ⇧ ×10"
+        let text = "Return copy   Esc cancel   W window   Tab type size   ←↑↓→ move   ⌥ resize   ⇧ ×10"
         let attrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 11, weight: .regular),
             .foregroundColor: NSColor.white.withAlphaComponent(0.85),
@@ -244,6 +247,19 @@ final class OverlayView: NSView {
     // MARK: Keys
 
     override func keyDown(with event: NSEvent) {
+        if let typed = session.typedSize {
+            switch Int(event.keyCode) {
+            case 36, 76: // Return: apply
+                if let box = SizeEntry.apply(typed, to: session.box.standardized) { session.box = box } else { NSSound.beep() }
+                session.typedSize = nil
+            case 53, 48: session.typedSize = nil // Esc or Tab: stop typing
+            case 51: session.typedSize = String(typed.dropLast()) // Delete
+            default:
+                let chars = (event.characters ?? "").filter { "0123456789x× ".contains($0) }
+                if chars.isEmpty { NSSound.beep() } else { session.typedSize = typed + chars }
+            }
+            return
+        }
         let step: CGFloat = event.modifierFlags.contains(.shift) ? 10 : 1
         let resize = event.modifierFlags.contains(.option)
         var delta: CGPoint?
@@ -251,6 +267,7 @@ final class OverlayView: NSView {
         case 36, 76, 49: session.finish(); return          // Return, Enter, Space
         case 53: session.cancel(); return                  // Esc
         case 13: session.box = session.window; return      // W
+        case 48: session.typedSize = ""; return            // Tab: type a size
         case 123: delta = CGPoint(x: -step, y: 0)
         case 124: delta = CGPoint(x: step, y: 0)
         case 125: delta = CGPoint(x: 0, y: step)
