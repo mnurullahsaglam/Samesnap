@@ -1,0 +1,42 @@
+name: Samesnap
+options:
+  bundleIdPrefix: com.mnurullahsaglam
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    DEVELOPMENT_TEAM: LH54JM4MZQ
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  SamesnapCore:
+    path: Packages/SamesnapCore
+targets:
+  Samesnap:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: SamesnapCore
+    entitlements:
+      path: App/Samesnap.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+    info:
+      path: App/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: Samesnap
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: ""
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mnurullahsaglam.samesnap
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: NO
