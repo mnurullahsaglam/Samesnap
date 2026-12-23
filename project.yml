@@ -10,7 +10,7 @@ settings:
     DEVELOPMENT_TEAM: LH54JM4MZQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.5.1"
+    MARKETING_VERSION: "0.5.2"
     CURRENT_PROJECT_VERSION: "1"
 packages:
   SamesnapCore:
@@ -33,6 +33,8 @@ targets:
       path: App/Info.plist
       properties:
         LSUIElement: true
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Samesnap
         LSApplicationCategoryType: public.app-category.productivity
         NSHumanReadableCopyright: ""
