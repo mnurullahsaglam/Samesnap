@@ -1,6 +1,7 @@
 #if DEBUG
 import AppKit
 import SamesnapCore
+import SwiftUI
 
 /// `Samesnap --selftest`: runs the real capture path without user input and writes
 /// results into the app's temporary folder, then quits. Debug builds only.
@@ -71,6 +72,18 @@ enum SelfTest {
                     log.append("overlay render: \(rep.pixelsWide)x\(rep.pixelsHigh)")
                 }
             }
+            // 6. Settings window rendering.
+            let host = NSHostingView(rootView: SettingsView(coordinator: CaptureCoordinator()))
+            host.frame = CGRect(origin: .zero, size: host.fittingSize)
+            let window = NSWindow(contentRect: host.frame, styleMask: [.titled], backing: .buffered, defer: false)
+            window.contentView = host
+            host.layoutSubtreeIfNeeded()
+            if let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) {
+                host.cacheDisplay(in: host.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: out.appendingPathComponent("settings.png"))
+                log.append("settings render: \(rep.pixelsWide)x\(rep.pixelsHigh)")
+            }
+            log.append("hotkey names: \(Hotkey.defaultCapture.display) \(Hotkey.defaultRepeat.display) \(Hotkey.systemArea.display)")
             log.append("label: \(BoxEditing.sizeLabel(box, scale: session.labelScale, pixelsFirst: false))")
         }
     }

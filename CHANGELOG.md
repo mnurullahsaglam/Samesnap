@@ -2,6 +2,15 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.3.0 — 2026-12-23
+
+- Settings window: record your own Capture and Repeat hotkeys; optional ⌘⇧4 for
+  Capture with steps to free it from macOS; points or pixels first in the size label;
+  sound and preview toggles; launch at login; count and forget remembered boxes.
+- Preview thumbnail in the corner after each capture (click to dismiss, hides after 3 s).
+- Menu shows the current hotkeys.
+- Release builds no longer carry `get-task-allow`; the release script refuses a debuggable build.
+
 ## 0.2.0 — 2026-12-23
 
 - Capture works: Ctrl+Shift+4 freezes every display and shows the box, starting at

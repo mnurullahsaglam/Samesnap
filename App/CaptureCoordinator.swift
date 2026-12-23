@@ -8,6 +8,7 @@ final class CaptureCoordinator {
     private let storeURL: URL
     private var session: OverlaySession?
     private var busy = false
+    private let preview = PreviewPanel()
 
     init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -32,6 +33,7 @@ final class CaptureCoordinator {
     }
 
     private func start(interactive: Bool) {
+        preview.hide() // never freeze our own thumbnail into the next shot
         guard !busy, Permission.ensureScreenRecording() else { return }
         busy = true
         let target = ScreenGrabber.frontWindow()
@@ -84,6 +86,7 @@ final class CaptureCoordinator {
         else { NSSound.beep(); return }
         Clipboard.copy(image, scale: scale)
         if Preferences.shared.playSound { ShutterSound.play() }
+        if Preferences.shared.showPreview { preview.show(image, scale: scale, near: box) }
         record(box: box, bundleID: target.bundleID, window: target.frame)
     }
 

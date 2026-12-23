@@ -8,6 +8,10 @@ VERSION=$1; NOTES=$2
 xcodegen generate -q
 xcodebuild -project Samesnap.xcodeproj -scheme Samesnap -configuration Release -derivedDataPath build \
   MARKETING_VERSION=$VERSION build | grep -E "error:|BUILD"
+APP=build/Build/Products/Release/Samesnap.app
+if codesign -d --entitlements - "$APP" 2>&1 | grep -q get-task-allow; then
+  echo "Release build is debuggable (get-task-allow); aborting." >&2; exit 1
+fi
 rm -f build/Samesnap-$VERSION.zip
 ditto -c -k --keepParent build/Build/Products/Release/Samesnap.app build/Samesnap-$VERSION.zip
 git tag -a v$VERSION -m "v$VERSION"
