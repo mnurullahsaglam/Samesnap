@@ -8,6 +8,8 @@ final class OverlaySession {
     let window: CGRect
     let displays: [FrozenDisplay]
     let pixelsFirst: Bool
+    /// The starting box came from memory (not the window).
+    let remembered: Bool
     var onFinish: ((CGRect) -> Void)?
     var onCancel: (() -> Void)?
     /// Non-nil while the user types an exact size after pressing Tab.
@@ -15,7 +17,8 @@ final class OverlaySession {
     fileprivate var views: [OverlayView] = []
     private var panels: [OverlayPanel] = []
 
-    init(box: CGRect, window: CGRect, displays: [FrozenDisplay], pixelsFirst: Bool) {
+    init(box: CGRect, window: CGRect, displays: [FrozenDisplay], pixelsFirst: Bool, remembered: Bool = false) {
+        self.remembered = remembered
         self.box = box
         self.window = window
         self.displays = displays
@@ -154,7 +157,8 @@ final class OverlayView: NSView {
     @discardableResult
     private func drawLabel(for box: CGRect) -> CGRect {
         let text = session.typedSize.map { "Size: \($0)▏  (W x H pt, Return)" }
-            ?? BoxEditing.sizeLabel(session.box.standardized, scale: session.labelScale, pixelsFirst: session.pixelsFirst)
+            ?? (BoxEditing.sizeLabel(session.box.standardized, scale: session.labelScale, pixelsFirst: session.pixelsFirst)
+                + (session.remembered && session.box.standardized != session.window ? "   ·   Remembered box, W for window" : ""))
         let attrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium),
             .foregroundColor: NSColor.white,
@@ -174,7 +178,7 @@ final class OverlayView: NSView {
 
     /// Key hints at the bottom of the screen, or at the top when the label is down there.
     private func drawHint(avoiding label: CGRect) {
-        let text = "Return copy   Esc cancel   W window   Tab type size   ←↑↓→ move   ⌥ resize   ⇧ ×10"
+        let text = "Return copy   Esc cancel   W window   Tab type size   ⌘ drag no snap   ←↑↓→ move   ⌥ resize   ⇧ ×10"
         let attrs: [NSAttributedString.Key: Any] = [
             .font: NSFont.systemFont(ofSize: 11, weight: .regular),
             .foregroundColor: NSColor.white.withAlphaComponent(0.85),
@@ -224,14 +228,19 @@ final class OverlayView: NSView {
 
     override func mouseDragged(with event: NSEvent) {
         let p = globalPoint(event)
+        let snaps = !event.modifierFlags.contains(.command) // hold ⌘ for free movement
+        let window = session.window
         switch drag {
         case .handle(let handle, let start):
             // Always from the box at mouse-down, so the opposite edge stays anchored.
-            session.box = BoxEditing.drag(start, handle: handle, to: p)
+            let point = snaps ? Snapping.handlePoint(p, handle: handle, window: window) : p
+            session.box = BoxEditing.drag(start, handle: handle, to: point)
         case .move(let grab, let start):
-            session.box = BoxEditing.move(start, dx: (p.x - grab.x).rounded(), dy: (p.y - grab.y).rounded())
+            let moved = BoxEditing.move(start, dx: (p.x - grab.x).rounded(), dy: (p.y - grab.y).rounded())
+            session.box = snaps ? Snapping.move(moved, window: window) : moved
         case .draw(let anchor, _):
-            session.box = BoxEditing.box(from: anchor, to: p)
+            let drawn = BoxEditing.box(from: anchor, to: p)
+            session.box = snaps ? Snapping.drawn(drawn, window: window) : drawn
         case nil:
             break
         }

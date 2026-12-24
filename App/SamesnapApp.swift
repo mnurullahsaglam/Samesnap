@@ -11,8 +11,7 @@ struct SamesnapApp: App {
             Button("Repeat Last Box   \(prefs.repeatHotkey.display)") { appDelegate.coordinator.repeatCapture() }
             Divider()
             Button("Welcome…") { appDelegate.showWelcome() }
-            SettingsLink { Text("Settings…") }
-                .keyboardShortcut(",")
+            OpenSettingsButton()
             Button("Quit Samesnap") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")
         }
@@ -47,5 +46,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hotkeys.register(.repeatCapture, keyCode: prefs.repeatHotkey.keyCode, modifiers: prefs.repeatHotkey.flags) { [coordinator] in
             coordinator.repeatCapture()
         }
+    }
+}
+
+/// Menu bar apps are not active when their menu is used, so a plain SettingsLink opens
+/// the window behind the front app. Activate first, then bring the window forward.
+private struct OpenSettingsButton: View {
+    @Environment(\.openSettings) private var openSettings
+
+    var body: some View {
+        Button("Settings…") {
+            NSApp.activate(ignoringOtherApps: true)
+            openSettings()
+            Task { @MainActor in
+                // The window exists only after openSettings runs; raise it on the next turn.
+                try? await Task.sleep(for: .milliseconds(50))
+                for window in NSApp.windows where window.identifier?.rawValue.contains("Settings") == true
+                    || window.title.contains("Settings") {
+                    window.level = .normal
+                    window.makeKeyAndOrderFront(nil)
+                    window.orderFrontRegardless()
+                }
+            }
+        }
+        .keyboardShortcut(",")
     }
 }

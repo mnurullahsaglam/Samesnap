@@ -2,6 +2,14 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.6.0 — 2026-12-24
+
+- Fix: Settings opened behind the front app; it now comes to the front.
+- The size label says "Remembered box, W for window" when the box came from memory
+  and differs from the window.
+- Snapping: box edges snap to the window's edges within 8 pt while dragging a handle,
+  moving or drawing. Hold ⌘ while dragging to turn it off. Arrow keys never snap.
+
 ## 0.5.2 — 2026-12-23
 
 - Fix: the app reported version 1.0; it now shows the release version.

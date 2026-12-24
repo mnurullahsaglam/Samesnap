@@ -10,7 +10,7 @@ settings:
     DEVELOPMENT_TEAM: LH54JM4MZQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.5.2"
+    MARKETING_VERSION: "0.6.0"
     CURRENT_PROJECT_VERSION: "1"
 packages:
   SamesnapCore:

@@ -61,7 +61,8 @@ final class CaptureCoordinator {
             box: memory.startingBox(bundleID: target.bundleID, window: target.frame),
             window: target.frame,
             displays: displays,
-            pixelsFirst: Preferences.shared.pixelsFirst
+            pixelsFirst: Preferences.shared.pixelsFirst,
+            remembered: memory.rememberedBox(bundleID: target.bundleID, window: target.frame) != nil
         )
         session.onFinish = { [weak self] box in
             self?.endSession(restoring: target.app)

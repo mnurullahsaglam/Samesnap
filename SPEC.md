@@ -54,6 +54,8 @@ unregisters it. The app does not edit system shortcut preferences itself.
 - W: reset box to the window frame.
 - Tab: type exact size (`300x200`, `300 200`, or a width only); Return applies, Esc stops typing.
 - Window outline drawn faintly so you can see where the window ends.
+- Mouse edits snap box edges to window edges within 8 pt; ⌘ while dragging disables it.
+- Label adds "Remembered box, W for window" when the box came from memory.
 - Crosshair/magnifier near the cursor while dragging an edge (later).
 
 ## Memory

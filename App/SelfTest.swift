@@ -63,7 +63,7 @@ enum SelfTest {
             }
 
             // 5. Overlay rendering, as the user would see it.
-            let session = OverlaySession(box: box, window: target.frame, displays: displays, pixelsFirst: false)
+            let session = OverlaySession(box: box, window: target.frame, displays: displays, pixelsFirst: false, remembered: true)
             if let display = displays.first(where: { $0.still.frame.intersects(box) }) {
                 let view = OverlayView(session: session, display: display)
                 if let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
