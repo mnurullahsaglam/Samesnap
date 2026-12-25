@@ -13,7 +13,7 @@ if codesign -d --entitlements - "$APP" 2>&1 | grep -q get-task-allow; then
   echo "Release build is debuggable (get-task-allow); aborting." >&2; exit 1
 fi
 codesign --verify --strict --deep "$APP"
-codesign -dv "$APP" 2>&1 | grep -q "Developer ID Application" || { echo "Not signed with Developer ID; aborting." >&2; exit 1; }
+codesign -dvv "$APP" 2>&1 | grep -q "Authority=Developer ID Application" || { echo "Not signed with Developer ID; aborting." >&2; exit 1; }
 
 # Notarize with the App Store Connect API key (same key ascelerate uses).
 KEY_ID=$(python3 -c "import json;print(json.load(open('$HOME/.ascelerate/config.json'))['keyId'])")
