@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 VERSION=$1; NOTES=$2
 (cd Packages/SamesnapCore && swift test >/dev/null)
 xcodegen generate -q
-rm -rf build/Build/Products/Release
+rm -rf build/Build
 xcodebuild -project Samesnap.xcodeproj -scheme Samesnap -configuration Release -derivedDataPath build \
   MARKETING_VERSION=$VERSION build | grep -E "error:|BUILD"
 APP=build/Build/Products/Release/Samesnap.app
