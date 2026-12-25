@@ -2,6 +2,11 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.7.1 — 2026-12-25
+
+- MIT license; install steps in the README.
+- Release zips no longer carry a stale, unused icon file left over from older builds.
+
 ## 0.7.0 — 2026-12-25
 
 - New app icon: crop corners with a solid box landing back in them, on yellow. Built

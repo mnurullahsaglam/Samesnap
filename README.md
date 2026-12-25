@@ -6,6 +6,15 @@ per app and window size, so repeat shots of the same area take one keystroke.
 
 See [SPEC.md](SPEC.md) and [CHANGELOG.md](CHANGELOG.md).
 
+## Install
+
+Download the latest notarized `Samesnap-<version>.zip` from
+[Releases](https://github.com/mnurullahsaglam/Samesnap/releases), unzip it and move
+`Samesnap.app` to Applications. On first launch, allow Screen Recording.
+
+Default hotkeys: **⌃⇧4** capture, **⌃⇧R** repeat the remembered box. Both can be changed
+in Settings, including using **⌘⇧4**.
+
 ## Build
 
 ```sh
@@ -15,3 +24,7 @@ open Samesnap.xcodeproj
 ```
 
 Core tests: `cd Packages/SamesnapCore && swift test`
+
+## License
+
+[MIT](LICENSE)
