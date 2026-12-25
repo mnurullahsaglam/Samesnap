@@ -116,15 +116,15 @@ All notable changes to Samesnap are listed here. The format follows
 - Core logic for remembering boxes per app and window size, editing boxes and the
   size label, with tests.
 
-[0.7.2]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.7.2
-[0.7.1]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.7.1
-[0.7.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.7.0
-[0.6.1]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.6.1
-[0.6.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.6.0
-[0.5.2]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.5.2
-[0.5.1]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.5.1
-[0.5.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.5.0
-[0.4.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.4.0
-[0.3.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.3.0
-[0.2.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.2.0
-[0.1.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.1.0
+[0.7.2]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.7.2
+[0.7.1]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.7.1
+[0.7.0]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.7.0
+[0.6.1]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.6.1
+[0.6.0]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.6.0
+[0.5.2]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.5.2
+[0.5.1]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.5.1
+[0.5.0]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.5.0
+[0.4.0]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.4.0
+[0.3.0]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.3.0
+[0.2.0]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.2.0
+[0.1.0]: https://github.com/mnurullahsaglam/samesnap/releases/tag/v0.1.0

@@ -15,7 +15,7 @@ brew install --cask mnurullahsaglam/tap/samesnap
 ```
 
 Or download the latest notarized `Samesnap-<version>.zip` from
-[Releases](https://github.com/mnurullahsaglam/Samesnap/releases), unzip it and move
+[Releases](https://github.com/mnurullahsaglam/samesnap/releases), unzip it and move
 `Samesnap.app` to Applications. On first launch, allow Screen Recording.
 
 Default hotkeys: **⌃⇧4** capture, **⌃⇧R** repeat the remembered box. Both can be changed
