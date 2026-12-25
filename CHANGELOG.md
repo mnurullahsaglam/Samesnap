@@ -2,6 +2,12 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.7.0 — 2026-12-25
+
+- New app icon: crop corners with a solid box landing back in them, on yellow. Built
+  with Icon Composer layers, so macOS renders its glass, dark and tinted looks.
+- Matching menu bar icon (template image) replaces the generic viewfinder symbol.
+
 ## 0.6.1 — 2026-12-25
 
 - Release builds are signed with Developer ID, notarized by Apple and stapled, so the

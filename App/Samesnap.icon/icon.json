@@ -1,0 +1,30 @@
+{
+  "fill" : {
+    "solid" : "extended-srgb:0.97255,0.70588,0.09412,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "box.svg",
+          "name" : "box"
+        },
+        {
+          "image-name" : "corners.svg",
+          "name" : "corners"
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.5
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

@@ -6,7 +6,7 @@ struct SamesnapApp: App {
     @Bindable private var prefs = Preferences.shared
 
     var body: some Scene {
-        MenuBarExtra("Samesnap", systemImage: "viewfinder") {
+        MenuBarExtra("Samesnap", image: "MenuBarIcon") {
             Button("Capture   \(prefs.captureHotkey.display)") { appDelegate.coordinator.capture() }
             Button("Repeat Last Box   \(prefs.repeatHotkey.display)") { appDelegate.coordinator.repeatCapture() }
             Divider()
