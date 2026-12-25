@@ -1,9 +1,11 @@
 #!/bin/zsh
-# Usage: scripts/release.sh 0.2.0 "notes"
+# Usage: scripts/release.sh 0.2.0   (notes come from CHANGELOG.md)
 # Tests core, builds Release, tags, pushes, and creates a GitHub release with the app zip.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION=$1; NOTES=$2
+VERSION=$1
+NOTES=$(scripts/changelog-notes.sh "$VERSION")
+[[ -n "$NOTES" ]] || { echo "No CHANGELOG.md section for $VERSION; aborting." >&2; exit 1; }
 (cd Packages/SamesnapCore && swift test >/dev/null)
 xcodegen generate -q
 rm -rf build/Build

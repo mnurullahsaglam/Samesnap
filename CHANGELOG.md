@@ -1,77 +1,130 @@
 # Changelog
 
-All notable changes follow [Semantic Versioning](https://semver.org).
+All notable changes to Samesnap are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
 
-## 0.7.1 — 2026-12-25
+## [0.7.2] - 2026-12-25
 
-- MIT license; install steps in the README.
-- Release zips no longer carry a stale, unused icon file left over from older builds.
+### Added
+- Install with Homebrew: `brew install --cask mnurullahsaglam/tap/samesnap`.
+- Each release updates the Homebrew cask automatically.
 
-## 0.7.0 — 2026-12-25
+### Changed
+- GitHub release notes now come from this changelog.
 
+## [0.7.1] - 2026-12-25
+
+### Added
+- MIT license.
+- Install steps in the README.
+
+### Fixed
+- Release zips no longer contain an unused icon file left over from older builds.
+
+## [0.7.0] - 2026-12-25
+
+### Changed
 - New app icon: crop corners with a solid box landing back in them, on yellow. Built
-  with Icon Composer layers, so macOS renders its glass, dark and tinted looks.
-- Matching menu bar icon (template image) replaces the generic viewfinder symbol.
+  with Icon Composer layers, so macOS draws its glass, dark and tinted looks.
+- New menu bar icon matching the app icon, in place of the generic viewfinder symbol.
 
-## 0.6.1 — 2026-12-25
+## [0.6.1] - 2026-12-25
 
-- Release builds are signed with Developer ID, notarized by Apple and stapled, so the
-  app opens without Gatekeeper warnings. The release script notarizes every release.
+### Security
+- Releases are signed with a Developer ID certificate, notarized by Apple and
+  stapled, so the app opens without Gatekeeper warnings.
 
-## 0.6.0 — 2026-12-24
+### Changed
+- The release script notarizes every release and refuses to publish a build that is
+  not signed with Developer ID or that Apple rejects.
 
-- Fix: Settings opened behind the front app; it now comes to the front.
+## [0.6.0] - 2026-12-24
+
+### Added
 - The size label says "Remembered box, W for window" when the box came from memory
   and differs from the window.
-- Snapping: box edges snap to the window's edges within 8 pt while dragging a handle,
-  moving or drawing. Hold ⌘ while dragging to turn it off. Arrow keys never snap.
+- Snapping: box edges snap to the window's edges within 8 pt while you drag a handle,
+  move the box or draw a new one. Hold ⌘ while dragging to turn it off. Arrow keys
+  never snap.
 
-## 0.5.2 — 2026-12-23
+### Fixed
+- Settings opened behind the front app; it now comes to the front.
 
-- Fix: the app reported version 1.0; it now shows the release version.
+## [0.5.2] - 2026-12-23
 
-## 0.5.1 — 2026-12-23
+### Fixed
+- The app reported version 1.0; it now shows the release version.
 
-- Fix: dragging a handle past the opposite edge no longer loses that edge; drags
-  now always start from the box at mouse-down.
+## [0.5.1] - 2026-12-23
 
-## 0.5.0 — 2026-12-23
+### Fixed
+- Dragging a resize handle past the opposite edge lost that edge. Drags now start
+  from the box as it was at mouse-down.
 
+## [0.5.0] - 2026-12-23
+
+### Added
 - App icon.
-- Welcome window on first launch: hotkeys and Screen Recording status with an Allow
-  button. Reopen from the menu.
-- Spec updated to match the app.
+- Welcome window on first launch, with the hotkeys and Screen Recording status and an
+  Allow button. Reopen it from the menu.
 
-## 0.4.0 — 2026-12-23
+## [0.4.0] - 2026-12-23
 
-- Tab in the overlay: type an exact size (`300x200`, `300 200` or just a width), Return applies.
-- Also save to folder: optional PNG per capture in a folder you choose (kept through a
-  security-scoped bookmark), named `Samesnap <date> at <time>.png`.
-- Capture now finds the right window when Samesnap's own Settings window is in front.
+### Added
+- Tab in the overlay types an exact size (`300x200`, `300 200`, or a width only);
+  Return applies it.
+- Optional save to folder: a PNG for every capture, named
+  `Samesnap <date> at <time>.png`, in a folder you choose.
 
-## 0.3.0 — 2026-12-23
+### Fixed
+- Capture picked the wrong window when Samesnap's own Settings window was in front.
 
+## [0.3.0] - 2026-12-23
+
+### Added
 - Settings window: record your own Capture and Repeat hotkeys; optional ⌘⇧4 for
-  Capture with steps to free it from macOS; points or pixels first in the size label;
-  sound and preview toggles; launch at login; count and forget remembered boxes.
-- Preview thumbnail in the corner after each capture (click to dismiss, hides after 3 s).
-- Menu shows the current hotkeys.
-- Release builds no longer carry `get-task-allow`; the release script refuses a debuggable build.
+  Capture, with steps to free it from macOS; points or pixels first in the size label;
+  sound and preview switches; launch at login; count and forget remembered boxes.
+- Preview thumbnail in the corner after each capture. Click to dismiss; it hides
+  after 3 seconds.
+- The menu shows the current hotkeys.
 
-## 0.2.0 — 2026-12-23
+### Security
+- Release builds are no longer debuggable (`get-task-allow` removed), and the release
+  script refuses a debuggable build. The v0.2.0 download was debuggable.
 
-- Capture works: Ctrl+Shift+4 freezes every display and shows the box, starting at
-  the front window or the remembered box for that app and window size.
-- Drag handles, move, draw a new box; arrows move, Option resizes, Shift ×10, W resets
-  to the window. Size label in points and pixels. Key hints on screen.
-- Return / Space / double-click copies PNG + TIFF to the clipboard; Esc cancels.
-- Ctrl+Shift+R copies the remembered box at once.
-- Box may extend beyond the window and across displays (stitched).
-- Screen Recording permission prompt; shutter sound; previous app re-activated.
-- Debug-only `--selftest` runs the real capture path headless.
+## [0.2.0] - 2026-12-23
 
-## 0.1.0 — 2026-12-23
+### Added
+- Capture: ⌃⇧4 freezes every display and shows the box, starting at the front window
+  or at the box you used last time for that app and window size.
+- Edit the box with handles, by moving it or by drawing a new one. Arrows move it,
+  Option+arrows resize, Shift moves 10 at a time, W resets to the window.
+- Size label in points and pixels, and key hints on screen.
+- Return, Space or a double-click copies PNG and TIFF to the clipboard; Esc cancels.
+- Repeat: ⌃⇧R copies the remembered box at once.
+- The box can go past the window and across displays.
+- Screen Recording permission prompt, shutter sound, and the previous app comes back
+  to the front after a capture.
 
-- Spec, XcodeGen project, sandboxed menu bar app shell.
-- Global hotkeys (Ctrl+Shift+4 capture, Ctrl+Shift+R repeat) via Carbon.
-- `SamesnapCore`: region memory per app + window size, box editing, size label, with tests.
+## [0.1.0] - 2026-12-23
+
+### Added
+- Spec, Xcode project and a sandboxed menu bar app.
+- Global hotkeys (⌃⇧4 capture, ⌃⇧R repeat).
+- Core logic for remembering boxes per app and window size, editing boxes and the
+  size label, with tests.
+
+[0.7.2]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.7.2
+[0.7.1]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.7.1
+[0.7.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.7.0
+[0.6.1]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.6.1
+[0.6.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.6.0
+[0.5.2]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.5.2
+[0.5.1]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.5.1
+[0.5.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.5.0
+[0.4.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.4.0
+[0.3.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.3.0
+[0.2.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.2.0
+[0.1.0]: https://github.com/mnurullahsaglam/Samesnap/releases/tag/v0.1.0
