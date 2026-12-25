@@ -32,3 +32,13 @@ ditto -c -k --keepParent "$APP" build/Samesnap-$VERSION.zip
 git tag -a v$VERSION -m "v$VERSION"
 git push -q origin main v$VERSION
 gh release create v$VERSION build/Samesnap-$VERSION.zip --title "v$VERSION" --notes "$NOTES"
+
+# Update the Homebrew tap (github.com/mnurullahsaglam/homebrew-tap) to this release.
+SHA=$(shasum -a 256 build/Samesnap-$VERSION.zip | awk '{print $1}')
+TAP=build/homebrew-tap
+rm -rf "$TAP"
+gh repo clone mnurullahsaglam/homebrew-tap "$TAP" -- -q
+sed -i '' -E "s/^  version \".*\"/  version \"$VERSION\"/; s/^  sha256 \".*\"/  sha256 \"$SHA\"/" "$TAP/Casks/samesnap.rb"
+git -C "$TAP" commit -qam "samesnap $VERSION"
+git -C "$TAP" push -q
+echo "Homebrew tap updated to $VERSION"

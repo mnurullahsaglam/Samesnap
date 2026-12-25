@@ -8,7 +8,13 @@ See [SPEC.md](SPEC.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 
-Download the latest notarized `Samesnap-<version>.zip` from
+With [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask mnurullahsaglam/tap/samesnap
+```
+
+Or download the latest notarized `Samesnap-<version>.zip` from
 [Releases](https://github.com/mnurullahsaglam/Samesnap/releases), unzip it and move
 `Samesnap.app` to Applications. On first launch, allow Screen Recording.
 
