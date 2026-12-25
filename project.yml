@@ -10,7 +10,7 @@ settings:
     DEVELOPMENT_TEAM: LH54JM4MZQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.6.0"
+    MARKETING_VERSION: "0.6.1"
     CURRENT_PROJECT_VERSION: "1"
 packages:
   SamesnapCore:
@@ -47,3 +47,7 @@ targets:
       configs:
         Release:
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Developer ID Application"
+          PROVISIONING_PROFILE_SPECIFIER: ""
+          OTHER_CODE_SIGN_FLAGS: "--timestamp"

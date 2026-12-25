@@ -2,6 +2,11 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org).
 
+## 0.6.1 — 2026-12-25
+
+- Release builds are signed with Developer ID, notarized by Apple and stapled, so the
+  app opens without Gatekeeper warnings. The release script notarizes every release.
+
 ## 0.6.0 — 2026-12-24
 
 - Fix: Settings opened behind the front app; it now comes to the front.

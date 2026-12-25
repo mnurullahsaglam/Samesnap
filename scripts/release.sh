@@ -12,8 +12,20 @@ APP=build/Build/Products/Release/Samesnap.app
 if codesign -d --entitlements - "$APP" 2>&1 | grep -q get-task-allow; then
   echo "Release build is debuggable (get-task-allow); aborting." >&2; exit 1
 fi
+codesign --verify --strict --deep "$APP"
+codesign -dv "$APP" 2>&1 | grep -q "Developer ID Application" || { echo "Not signed with Developer ID; aborting." >&2; exit 1; }
+
+# Notarize with the App Store Connect API key (same key ascelerate uses).
+KEY_ID=$(python3 -c "import json;print(json.load(open('$HOME/.ascelerate/config.json'))['keyId'])")
+ISSUER=$(python3 -c "import json;print(json.load(open('$HOME/.ascelerate/config.json'))['issuerId'])")
+KEY_PATH=$(python3 -c "import json;print(json.load(open('$HOME/.ascelerate/config.json'))['privateKeyPath'])")
 rm -f build/Samesnap-$VERSION.zip
-ditto -c -k --keepParent build/Build/Products/Release/Samesnap.app build/Samesnap-$VERSION.zip
+ditto -c -k --keepParent "$APP" build/notarize.zip
+xcrun notarytool submit build/notarize.zip --key "$KEY_PATH" --key-id "$KEY_ID" --issuer "$ISSUER" --wait | tee build/notary.log
+grep -q "status: Accepted" build/notary.log || { echo "Notarization failed; aborting." >&2; exit 1; }
+xcrun stapler staple "$APP"
+spctl --assess --type execute --verbose "$APP"
+ditto -c -k --keepParent "$APP" build/Samesnap-$VERSION.zip
 git tag -a v$VERSION -m "v$VERSION"
 git push -q origin main v$VERSION
 gh release create v$VERSION build/Samesnap-$VERSION.zip --title "v$VERSION" --notes "$NOTES"
